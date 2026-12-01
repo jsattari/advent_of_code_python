@@ -16,3 +16,6 @@ build-backend = "setuptools.build_meta"
 dev = [
     "pre-commit>=4.5.0",
 ]
+
+[tool.ruff]
+line-length = 120
