@@ -38,6 +38,25 @@ class DustyShed:
         # multiply all values together
         return math.prod(three_most_recurring)
 
+    def part_two(self) -> int:
+        """Part two."""
+        # placeholder for value counts
+        counter: dict[str, int] = {}
+
+        for val in self.data:
+            # increment object in counter
+            counter[str(val)] = counter.get(str(val), 0) + 1
+
+        # create a heap object
+        heap = [(-val, key) for key, val in counter.items()]
+
+        heapq.heapify(heap)
+
+        three_most_recurring = [int(key) for val, key in heapq.nlargest(3, heap)]
+
+        # multiply all values together
+        return math.prod(three_most_recurring)
+
 
 if __name__ == "__main__":
     # local
@@ -58,4 +77,6 @@ if __name__ == "__main__":
 
     part_one = dusty_shed_solution.part_one()
 
-    print(part_one)
+    part_two = dusty_shed_solution.part_two()
+
+    print(part_two)
