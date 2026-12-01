@@ -52,10 +52,10 @@ class DustyShed:
 
         heapq.heapify(heap)
 
-        three_most_recurring = [int(key) for val, key in heapq.nlargest(3, heap)]
+        three_least_recurring = [int(key) for val, key in heapq.nlargest(3, heap)]
 
         # multiply all values together
-        return math.prod(three_most_recurring)
+        return math.prod(three_least_recurring)
 
 
 if __name__ == "__main__":
