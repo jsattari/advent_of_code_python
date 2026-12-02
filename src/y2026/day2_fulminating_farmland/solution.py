@@ -47,7 +47,37 @@ class FulminatingFarmland:
 
     def part_two(self) -> int:
         """Part two."""
-        return 1
+        # reorder roygbv list to arrage for longest possible distance between characters
+        longest_distances = list("rvbgyo")
+
+        # placeholder
+        new_data = ""
+
+        for color in longest_distances:
+            # count amount of times color appears in input dataset, add to new data str
+            new_data += color * self.data.count(color)
+
+        # reuse solution from part one again to get distance
+        # placeholder
+        total_distance = 0
+
+        # bookends
+        prev, curr = 0, 0
+
+        for c in list(new_data):
+            # get idx of current color
+            curr = self.roygbv_list.index(c)
+
+            # calculate distance using modulus because we will loop over 'roygbv'
+            distance = (curr - prev) % 6
+
+            # update... if modulo calc returns 0, then it means we wrapped around and touched each letter therefore 6 steps
+            total_distance += 6 if distance == 0 else distance
+
+            # set bookends
+            prev = curr
+
+        return total_distance
 
 
 if __name__ == "__main__":
@@ -68,5 +98,6 @@ if __name__ == "__main__":
     fulminating_farmland_solution = FulminatingFarmland(data=split_data)
 
     part_one = fulminating_farmland_solution.part_one()
+    part_two = fulminating_farmland_solution.part_two()
 
-    print(part_one)
+    print(part_two)
