@@ -63,6 +63,15 @@ class PerilousPier:
 
         return instructions
 
+    def part_two(self) -> int:
+        """Part two solution."""
+
+        # combine all barcodes into single barcode
+        big_barcode = "".join(self.data)
+
+        # just run successful p1 solution on merged barcode
+        return self._find_min_instructions(big_barcode)
+
 
 if __name__ == "__main__":
     # local
@@ -82,7 +91,7 @@ if __name__ == "__main__":
     perilous_pier_solution = PerilousPier(data=split_data)
 
     part_one = perilous_pier_solution.part_one()
-    # part_two = perilous_pier_solution.part_two()
+    part_two = perilous_pier_solution.part_two()
 
     print(part_one)
-    # print(part_two)
+    print(part_two)
