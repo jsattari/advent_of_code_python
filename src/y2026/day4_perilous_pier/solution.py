@@ -24,14 +24,13 @@ class PerilousPier:
 
     def _find_min_instructions(self, barcode: str) -> int:
         """Find minimum steps needed to change barcode."""
-        # length of barcode
+        # length of input barcode
         n = len(barcode)
 
         # try step amounts until we find correct amount of steps (1 is always min)
-        # o??v???y
         for k in range(1, n + 1):
             valid = True
-            # check if pattern exists for current index
+            # set starting point for pattern checks
             for r in range(k):
                 seen = None
                 # check barcode every k steps to ensure each character meets conditions (fits roygbv pattern, is '?')
@@ -55,6 +54,7 @@ class PerilousPier:
 
     def part_one(self) -> int:
         """Part one solution."""
+        # placeholder
         instructions: int = 0
 
         for barcode in self.data:
