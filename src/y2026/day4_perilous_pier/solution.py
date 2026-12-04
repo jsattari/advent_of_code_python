@@ -33,7 +33,7 @@ class PerilousPier:
             # set starting point for pattern checks
             for r in range(k):
                 seen = None
-                # check barcode every k steps to ensure each character meets conditions (fits roygbv pattern, is '?')
+                # check barcode every k steps to ensure each character is valid color (fits roygbv pattern, is '?')
                 for i in range(r, n, k):
                     # do nothing if missing color (? is wildcard)
                     if barcode[i] != "?":
